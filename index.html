@@ -1,0 +1,280 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>友誼的配方｜角色票選</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background-color:#f6f4eb;background-image:radial-gradient(#e3dfcf 1px,transparent 1px);background-size:18px 18px;color:#203d39;font:16px/1.55 "Microsoft JhengHei","Noto Sans CJK TC",sans-serif;--g:#155a50;--y:#ffcf65;--line:#d9dfd5}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;font-weight:700;background:white;border:1px solid #cfd9d3;padding:9px 16px;border-radius:12px;transition:background .16s,box-shadow .2s}button:hover{background:#f8ebc6;border-color:#ac8c47}button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus,textarea:focus{outline:3px solid #e9b246}button:active{translate:0 1px}button.main,.sel{background:var(--g);color:white;border-color:transparent}button.gold{background:var(--y);color:#243832;border-color:#edb549}button.danger{color:#a13b2f}header{background:#103f39;color:white;padding:14px max(3vw,calc(50% - 620px));display:flex;align-items:center;gap:16px}header button{background:transparent;color:#ebf4ee;border:0;padding:8px 14px}header button:hover{color:#153e36}header .chosen{background:#ffda86;color:#153e36}.toggle{background:#0a302c;padding:4px;border-radius:14px;display:flex}.brand{font-size:23px;font-weight:900;letter-spacing:2px;display:flex;align-items:center;gap:10px;margin-right:auto}.brand svg{width:47px}main{width:min(1240px,94vw);margin:auto;padding:19px 0 45px}nav,.row,.tools,.between,.center{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.center{justify-content:center}nav{gap:4px;border-bottom:1px solid #d7d8cb;margin-bottom:22px}nav button{background:none;border:none;border-radius:0;border-bottom:4px solid transparent;padding:12px 20px;color:#64746b}nav .current{color:#13574b;border-color:#176459}nav small{margin-left:auto}.card,.panel{border-radius:21px;background:#fffefa;border:1px solid var(--line);box-shadow:0 4px 0 #163e3310;min-width:0}.panel{padding:clamp(16px,2vw,30px)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,36px);letter-spacing:.025em;line-height:1.4}h2{font-size:23px}h3{font-size:18px}small,.muted{color:#586f68;font-size:14px}header small{color:#cfdfd8}.tag{display:inline-block;background:#e0efe7;color:#155b50;padding:4px 12px;font-size:14px;border-radius:22px;font-weight:700}.tag.warn{background:#ffedc2;color:#88541d}.head{margin-bottom:18px}.head p,h1+p{margin-top:5px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.lobby{display:grid;grid-template-columns:1.65fr 1fr;gap:22px}.progress{background:#e5e9e1;border-radius:99px;height:17px;overflow:hidden;margin:10px 0 20px}.progress i,.track i{height:100%;display:block;border-radius:inherit;background:#288374;animation:grow .65s ease-out;transform-origin:left}@keyframes grow{from{scale:0 1}}.num{font-size:clamp(45px,6vw,76px);font-weight:900;letter-spacing:-.04em;line-height:1.4}.num span{font-size:24px;letter-spacing:0;color:#728079}.strip{display:flex;justify-content:center;gap:1%;margin:15px 0 26px}.strip>div{width:11.6%;text-align:center;font-size:14px;font-weight:bold}.qr{display:block;width:min(230px,85%);margin:2px auto;border-radius:15px;border:1px solid #d9ded2}.hint{border-radius:14px;background:#f2f4ec;padding:14px 17px;line-height:1.8;font-size:15px}.desk{margin-top:20px;padding:15px 20px}.pop{animation:pop .32s both}@keyframes pop{from{opacity:0;translate:0 6px}}
+.c0{--color:#a44135;--soft:#f5d6c8;--off:-50%;--shift:-49%}.c1{--color:#956012;--soft:#ffdf92;--off:0%;--w:400%}.c2{--color:#2e557f;--soft:#cbdeef;--off:0%}.c3{--color:#1c6957;--soft:#bce3d2;--off:-50%}.c4{--color:#664d84;--soft:#dfd4ef;--off:-67%;--w:300%}.c5{--color:#99445d;--soft:#f4d3dc;--off:0%}.c6{--color:#526435;--soft:#d7dfb7;--off:-50%}.c7{--color:#9e5024;--soft:#f9d8ae;--off:-50%}
+.pic{overflow:hidden;position:relative;isolation:isolate;background:var(--soft);border-radius:16px;aspect-ratio:1.32}.pic:before{content:"";position:absolute;inset:0;background:radial-gradient(#fff9 1.3px,transparent 1.5px) 0 0/10px 10px;mask-image:linear-gradient(120deg,#000,transparent 68%)}.pic:after{content:"";position:absolute;inset:10% 13% -20%;border-radius:60%;background:#fff5;z-index:-1}.cut{position:absolute;top:5%;left:50%;height:131%;aspect-ratio:.75;translate:-50%;overflow:hidden}.ink{position:absolute;height:100%;width:var(--w,200%);background-size:100% 100%;transform:translateX(var(--off));filter:url(#clean)}.c4 .cut{aspect-ratio:.593}.c4 .ink{filter:none}.c6 .ink{filter:url(#clean);clip-path:polygon(0 0,92% 0,92% 32%,100% 42%,100% 100%,0 100%,0 39%,57% 32%,57% 0)}.avatar{border-radius:50%;width:100%;aspect-ratio:1;border:2px solid white;box-shadow:0 0 0 1px #d4dad3}.avatar .cut{height:205%;top:0}.c1.avatar .cut{height:183%;left:47%}.choice{padding:7px;text-align:left;overflow:hidden}.choice:hover{box-shadow:0 0 0 3px var(--color);background:white}.label{padding:7px 10px 3px;display:flex;align-items:center;justify-content:space-between;color:var(--color);font-size:21px}.label small{font-size:13px}.portrait{aspect-ratio:.85}.portrait .cut{height:106%}.review{display:grid;gap:22px;grid-template-columns:36% 1fr;align-items:center}.quote{padding:14px 16px;margin:10px 0;border-left:4px solid var(--color,#43816b);background:#f5f4ed;border-radius:0 12px 12px 0;overflow-wrap:anywhere}.quote small{display:block;font-weight:bold;color:var(--color)}dialog{margin:auto;width:min(790px,94vw);max-height:93dvh;border:none;border-radius:22px;padding:24px;background:#fffefa;color:inherit;box-shadow:0 15px 80px #0e2c2860}dialog::backdrop{background:#0b2425a8}dialog.wide{width:min(1320px,97vw)}dialog .head{position:sticky;top:-24px;z-index:4;background:#fffefa;padding:8px 0}.close{padding:5px 12px;font-size:19px}.form{max-width:960px;margin:30px auto}.form label{display:block;font-size:19px;font-weight:bold;margin:20px 0 7px}input,textarea{width:100%;padding:11px 13px;border-radius:11px;border:1.5px solid #c9d4ce;background:white}textarea{resize:vertical;min-height:125px}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.footer{margin-top:22px}.answers{max-height:51vh;overflow:auto;padding-right:5px}.answer{padding:13px 0;border-bottom:1px dashed #ccc;overflow-wrap:anywhere;white-space:pre-line}.answer .tag{margin-top:7px;font-size:13px;margin-right:5px}.chip{padding:6px 11px;font-size:14px}.result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.score{display:grid;grid-template-columns:75px 1fr 96px;gap:16px;align-items:center;text-align:left;padding:14px 18px}.track{height:14px;border-radius:7px;background:#edefe8;margin-top:7px;overflow:hidden}.track i{background:var(--color,#418475)}.score strong{font-size:23px}.score>div:last-child{text-align:right}.tabs{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:0 0 16px}.tabs button{padding:8px 4px;display:flex;justify-content:center;align-items:center;gap:10px}.tabs .avatar,.mini{width:42px;flex:none}.tabs .active{background:var(--soft);border-color:var(--color);box-shadow:0 0 0 1px var(--color)}.split{display:grid;grid-template-columns: minmax(0,2.05fr) minmax(280px,1fr);gap:16px}.split .panel{padding:18px}.tools{gap:6px}.tools button{font-size:14px;padding:7px 11px}.cloud{position:relative;width:100%;aspect-ratio:1.78;container-type:inline-size;overflow:hidden;background:radial-gradient(ellipse,#faf7e9,transparent 75%);margin:12px 0;user-select:none}.word{position:absolute;touch-action:none;white-space:nowrap;line-height:1.15;cursor:grab;border:0;padding:0;background:none;font-weight:900;border-radius:5px;transition:none}.word:hover,.word.focus{background:#ffdf90;outline:3px solid #ffdf90;z-index:2}.word.grab{cursor:grabbing;z-index:4;opacity:.82}.word:active{translate:0}.word.show{animation:appear .36s both}@keyframes appear{from{opacity:0;transform:scale(.5)}}.bar{width:100%;display:grid;grid-template-columns:minmax(100px,28%) 1fr 4em;gap:12px;border:0;border-bottom:1px solid #eee;border-radius:0;padding:8px 6px;text-align:left}.bar .track{margin-top:5px}.bar span:last-child{text-align:right}.barList{max-height:55vh;overflow:auto;margin-top:15px}.fullcloud{max-width:min(100%,127vh);margin:auto}.editgrid{display:flex;gap:9px;flex-wrap:wrap;max-height:42vh;overflow:auto;padding:10px 3px}.check{border:1px solid #bccbc5;padding:7px 10px;border-radius:10px;cursor:pointer}.check:has(:checked){background:#ffe6a9;border-color:#ba8d32}input[type=checkbox]{width:auto;accent-color:#156456}.zones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.zone{background:#f1f1e8;border:2px dashed #cdd4c9;border-radius:15px;padding:12px;min-height:120px;align-content:start}.zone input{background:transparent;font-weight:bold;padding:5px;width:75%;border:none;border-bottom:1px solid #0002;border-radius:0}.zone button{touch-action:none;padding:6px 9px;margin:4px}.zone.over{outline:3px solid #eeac39}.ghost{position:fixed;z-index:99;pointer-events:none;background:#ffe196;transform:translate(-50%,-50%);padding:6px 14px;border-radius:10px;font-weight:bold}.flash{position:fixed;left:50%;bottom:3%;transform:translateX(-50%);background:#173e38;color:white;border-radius:14px;padding:12px 20px;z-index:50;pointer-events:none}.empty{padding:55px 8px;text-align:center;color:#61766e}.tight{max-width:1060px;margin:auto}
+@media(max-width:970px){.tabs{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1fr}.answers{max-height:none}.lobby{grid-template-columns:1.35fr 1fr}.result{grid-template-columns:1fr}.grid{gap:10px}.label small{display:none}.brand{font-size:18px}header small{display:none}.tools{gap:5px}}
+@media(max-width:720px){body{font-size:15px}header{padding:9px 3vw;gap:6px;flex-wrap:wrap}.brand{letter-spacing:0}.brand svg{width:32px}header button{font-size:13px;padding:7px}.grid,.fields{grid-template-columns:1fr 1fr}.fields input:first-child{grid-column:1/-1}.review,.lobby,.zones{grid-template-columns:1fr}.portrait{aspect-ratio:2.25;max-height:190px}.portrait .cut{height:166%}.score{grid-template-columns:47px 1fr 63px;gap:10px;padding:12px}.score strong{font-size:18px}.panel,dialog{padding:15px}.tabs button{font-size:14px;gap:4px;flex-direction:column}.tabs .avatar{width:34px}nav{justify-content:space-between}nav button{font-size:14px;padding:10px 3px}nav small{display:none}.strip>div{font-size:12px}.tools button{font-size:13px;padding:7px}.between{gap:9px}.cloud{aspect-ratio:1.05}button{padding:8px 12px}.qr{width:140px}dialog .head{top:-15px}.word{font-weight:bold}}
+.c0 .ink{background-image:url(role0.png)}.c1 .ink{background-image:url(role1.png)}.c2 .ink{background-image:url(role2.png)}.c3 .ink{background-image:url(role3.png)}.c4 .ink{background-image:url(role4.png)}.c5 .ink{background-image:url(role5.png)}.c6 .ink{background-image:url(role6.png)}.c7 .ink{background-image:url(role7.png)}
+</style>
+<body><svg width="0" height="0" style="position:absolute"><defs><filter id="clean" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="18" intercept="-16.8"/></feComponentTransfer></filter></defs></svg>
+<header><div class="brand"><svg viewBox="0 0 54 48"><path d="M4 23Q7 48 27 45Q47 45 50 23" fill="#f1a055"/><path d="M29 22L47 3" stroke="#ffcf65" stroke-width="5" stroke-linecap="round"/><circle cx="17" cy="20" r="11" fill="#fff4d5"/><circle cx="35" cy="22" r="10" fill="#ecada4"/><circle cx="13" cy="19" r="1.8"/><circle cx="20" cy="19" r="1.8"/><path d="M3 25H51" stroke="#fff3d7" stroke-width="5" stroke-linecap="round"/></svg>友誼的配方</div><small id="connection">連線中…</small><div class="toggle" id="mode"></div><button onclick="screenMode()" title="全螢幕">⛶ 全螢幕</button></header>
+<main id="app"><p>正在連線到投票系統…</p></main><dialog id="dia"></dialog>
+<script src="qr.js"></script><script>
+const $=id=>document.getElementById(id),app=$('app'),dia=$('dia'),names='阿健 小康 小杰 真真 小艾 芳玉 阿豪 小宇'.split(' '),key='recipe.vote.local.v3'
+const bio=[
+['03｜問小康「……那怎麼沒人來找你？」','07｜真真問他們有沒有組，阿健說「沒有啦，我們沒人找。」','07｜答應加入，芳玉請他們坐時跟她說「謝啦！」'],
+['01｜「老師！可以煮泡麵加湯圓嗎？」','03｜「沒辦法，長得帥就是有這種困擾。」','07｜「我們還在評估各組的發展潛力。」'],
+['04｜好幾個人來邀請他，他說「我已經說好要跟真真她們一組了！」','04｜「真真～沒關係啦，隨他們講，反正我習慣了。」','06｜「而且阿豪之前煎蛋還把鍋子燒焦過。」'],
+['04｜聽見阿豪嘲笑小杰，問他「男生女生一組又怎麼了？」','07｜數完分組單，聽到芳玉的提醒，揮手叫住阿健和小康。','07｜「那你們要不要過來？我們剛好缺兩個啊！」'],
+['06｜經過佈告欄時停下腳步，問「六個人一起吃，然後叫他一個人洗全部？」','06｜阿豪說是玩笑，她問「你有看到他在笑嗎？」','06｜邀小宇到自己這組，說「我們是大家一起洗一洗。」'],
+['07｜「我看他們剛剛一直在看別組的名單。」','07｜指向教室後方，提醒真真阿健和小康可能還沒有組別。','07｜「坐這邊吧。我們正要討論要做什麼湯圓。」'],
+['04｜因為小杰選擇和女生一組，拿性別稱呼嘲笑他。','05｜說小宇想加入，就要洗全部鍋碗，還問隔壁組要不要換人。','06｜改口說不會都推給小宇洗。聽說小宇會煮飯，拉椅子請他坐。'],
+['05｜拿著分組單走到佈告欄前，問「那我可以跟你們一組嗎？」','05｜聽完大家的話，低頭看分組單說「……好吧。」','06｜「會，我在家裡會幫忙煮飯。」']]
+const defaults=()=>({map:{},hide:[],dict:false,xy:{},groups:{}})
+const adminId='G2ZdYNTZS5Nlq9ilelseCp6h0El2', studentId=location.hash.slice(1)
+let teacher=!studentId,tab=0,who=4,page='pick',pick=-1,filter='',bar=false,sorted=true,undo=[],scope='all',large=false,chosen='',draft=null
+let db={round:'',v:[],state:'idle',...defaults()},F,A,auth,store,control,room,ref,off=()=>{},total=0,latest='',saving=Promise.resolve(),busy=false,failSave=false
+function landing(html){closeD();app.innerHTML='<section class="panel form" style="max-width:520px;margin:8vh auto"><h1>友誼的配方</h1>'+html+'</section>'}
+function err(e){console.error(e);return e.code==='permission-denied'?'沒有存取權限，請確認規則已發布或請重新掃碼。':e.code==='auth/too-many-requests'?'登入要求過多，請稍後再試。':'連線失敗，請檢查網路或 Firebase 設定。'+esc(e.code||'')}
+function fatal(e){landing('<p>'+err(e)+'</p><button onclick="location.reload()">重新連線</button>')}
+function info(t){$('connection').textContent=t}
+async function init(){
+ if(location.protocol==='file:')return landing('<p>這是連線版，請上傳至 GitHub Pages，再從網站開啟。</p>')
+ const base='https://www.gstatic.com/firebasejs/11.10.0/firebase-'
+ const [sdk,a,f]=await Promise.all(['app','auth','firestore'].map(x=>import(base+x+'.js')))
+ const fb=sdk.initializeApp({apiKey:"AIzaSyDlkKTV84tguuJsn2_1Co5YgW7xcG7mY9I",authDomain:"friendship-vote.firebaseapp.com",projectId:"friendship-vote",storageBucket:"friendship-vote.firebasestorage.app",messagingSenderId:"735992148468",appId:"1:735992148468:web:1e909b3358b9a8d48709a1"},teacher?"teacher":"student")
+ F=f;A=a;store=F.getFirestore(fb);control=F.doc(store,'control/main')
+ auth=A.initializeAuth(fb,{persistence:teacher?A.browserSessionPersistence:A.browserLocalPersistence})
+ await auth.authStateReady()
+ if(teacher){if(auth.currentUser?.uid===adminId)await startTeacher();else login()}
+ else{
+ if(!/^[a-zA-Z0-9]{20}$/.test(studentId))return expired()
+ const u=auth.currentUser?.isAnonymous?auth.currentUser:(await A.signInAnonymously(auth)).user
+ await startStudent(u.uid)
+ }
+}
+function login(){
+ info('教師端')
+ landing('<h3>教師登入</h3><p>學生請掃描老師投影的 QR Code。</p><form id="loginForm"><label>電子郵件<input type="email" required id="email" autocomplete="username"></label><label>密碼<input type="password" id="pass" required autocomplete="current-password"></label><button class="main footer">登入投票大廳 →</button><p id="error"></p></form>')
+ $('loginForm').onsubmit=async e=>{e.preventDefault();let b=e.target.querySelector('button');b.disabled=true
+ try{let u=await A.signInWithEmailAndPassword(auth,$('email').value.trim(),$('pass').value)
+ if(u.user.uid!==adminId){await A.signOut(auth);$('error').textContent='此帳號沒有教師權限。';return}
+ await startTeacher()}catch(x){if(x.code?.startsWith('auth/'))$('error').textContent='登入失敗，請檢查帳號和密碼。'+x.code;else fatal(x)}finally{b.disabled=false}}
+}
+async function logout(){await saving;off();await A.signOut(auth);location.reload()}
+function nextRoom(){return F.doc(F.collection(store,'rounds'))}
+async function startTeacher(){
+ let r=nextRoom()
+ await F.runTransaction(store,async tr=>{let s=await tr.get(control);if(!s.exists()){tr.set(control,{rid:r.id,settings:'',rev:0});tr.set(r,{state:'idle'})}})
+ let c=(await F.getDocFromServer(control)).data()
+ db.round=c.rid;room=F.doc(store,'rounds',c.rid);db.state=(await F.getDocFromServer(room)).data().state
+ if(c.settings)Object.assign(db,JSON.parse(c.settings));latest=pack();rev=c.rev
+ watch()
+}
+let rev=0
+function watch(){off();off=F.onSnapshot(F.collection(room,'votes'),{includeMetadataChanges:true},s=>{
+ if(s.metadata.fromCache){info('等候同步');return}
+ total=s.size;db.v=s.docs.map(d=>d.data()).filter(x=>!x.joined)
+ info('教師端 · 已同步');if(tab===0)render(false)
+},fatal)}
+function pack(){return JSON.stringify(Object.fromEntries(Object.keys(defaults()).map(k=>[k,db[k]])))}
+function save(){
+ if(!teacher||!end()||busy)return
+ const value=pack();if(value===latest&&!failSave)return;latest=value;info('儲存中…')
+ saving=saving.then(async()=>{await F.runTransaction(store,async tr=>{let s=await tr.get(control)
+ if(s.data().rid!==db.round||s.data().rev!==rev)throw Error('stale')
+ tr.update(control,{settings:value,rev:rev+1})});rev++;failSave=false;if(latest===value)info('教師端 · 已儲存')}).catch(e=>{failSave=true;info('尚未儲存');toast('儲存失敗，請先匯出 CSV，再檢查連線及其他教師分頁。')})
+}
+async function changeState(state,n=0){
+ if(busy)return;busy=true;closeD();info('同步中…')
+ try{await F.runTransaction(store,async tr=>{let s=await tr.get(room);if(!s.exists()||s.data().state!==db.state)throw Error('stale');tr.update(room,{state})})
+ db.state=state;tab=n;filter=''
+ if(end()){off();let s=await F.getDocsFromServer(F.collection(room,'votes'));total=s.size;db.v=s.docs.map(d=>d.data()).filter(x=>!x.joined)}
+ render(false);info('教師端 · 已同步')
+ }catch(e){fatal(e)}finally{busy=false}
+}
+async function resetRound(){
+ if(busy)return;busy=true;closeD();await saving;off();landing('<p>正在清除本輪資料…</p>')
+ try{await F.updateDoc(room,{state:'end'})
+ let docs=(await F.getDocsFromServer(F.collection(room,'votes'))).docs
+ while(docs.length>400){let b=F.writeBatch(store);docs.splice(0,400).forEach(d=>b.delete(d.ref));await b.commit()}
+ let r=nextRoom()
+ await F.runTransaction(store,async tr=>{let s=await tr.get(control);if(s.data().rid!==room.id)throw Error()
+ docs.forEach(d=>tr.delete(d.ref));tr.delete(room);tr.set(r,{state:'idle'});tr.set(control,{rid:r.id,settings:'',rev:0})})
+ location.reload()}catch(e){fatal(e)}
+}
+function joinUrl(){return location.href.split('#')[0]+'#'+db.round}
+function code(){let q=qrcode(0,'M');q.addData(joinUrl());q.make();return q.createDataURL(6,24)}
+async function copyJoin(){try{await navigator.clipboard.writeText(joinUrl());toast('已複製本輪學生網址')}catch{prompt('複製學生網址',joinUrl())}}
+function expired(){landing('<h2>本輪已關閉</h2><p>請掃描老師最新的 QR Code。</p>')}
+async function startStudent(uid){
+ info('學生端');room=F.doc(store,'rounds',studentId);ref=F.doc(room,'votes',uid)
+ let seq=0
+ off=F.onSnapshot(room,{includeMetadataChanges:true},async s=>{
+ if(s.metadata.fromCache){info('等候同步');return}
+ let id=++seq
+ if(!s.exists()){expired();return}
+ remember();closeD();db.state=s.data().state
+ try{let my=await F.getDocFromServer(ref);if(id!==seq)return
+ if(openNow()&&!my.exists())await F.setDoc(ref,{joined:true})
+ if(id!==seq)return
+ db.v=my.exists()&&!my.data().joined?[{...my.data(),me:true}]:[]
+ if(mine()&&!draft)page='done';info('學生端 · 已同步');render(false)
+ }catch(e){if(id===seq)fatal(e)}
+ },fatal)
+}
+async function submitVote(t){
+ if(busy)return;busy=true;let b=$('voteForm').querySelector('.main');b.disabled=true;b.textContent='送出中…'
+ let v={i:pick,r:draft.r.trim(),t}
+ try{await F.setDoc(ref,v);db.v=[{...v,me:true}];page='done';draft=null;if($('view'))render(false)}
+ catch(e){toast('未送出，請確認投票是否仍開放。');b.disabled=false;b.textContent='重新送出'}finally{busy=false}
+}
+addEventListener('hashchange',()=>location.reload())
+addEventListener('offline',()=>info('網路中斷'))
+addEventListener('online',()=>info('已恢復網路'))
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const btn=(t,a,c='')=>`<button class="${c}" onclick="${a}">${t}</button>`,pic=(i,c='')=>`<div class="pic c${i} ${c}"><div class="cut"><div class="ink"></div></div></div>`
+const roles=()=>names.map((_,i)=>i),mine=()=>db.v.find(x=>x.me),openNow=()=>db.state==='open',end=()=>db.state==='end'
+function toast(t){document.querySelectorAll('.flash').forEach(x=>x.remove());let el=document.createElement('div');el.className='flash';el.textContent=t;(dia.open?dia:document.body).append(el);setTimeout(()=>el.remove(),2500)}
+function modal(t,html,wide=false){dia.className=wide?'wide':'';dia.innerHTML=`<div class="between head"><h2>${t}</h2>${btn('×','closeD()','close')}</div>`+html;if(!dia.open)dia.showModal();dia.scrollTop=0}
+function closeD(){dia.close();large=false;chosen=''}
+dia.onclose=()=>{large=false;chosen=''}
+function screenMode(){if(!document.documentElement.requestFullscreen)return toast('請用瀏覽器全螢幕功能');if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>toast('請用瀏覽器全螢幕功能'))}
+function jump(n){if(n>0&&!end()){modal('要結束投票並揭曉嗎？',`<p>目前收到 ${db.v.length} 份回答。結束後學生將無法修改答案。</p><div class="row footer">${btn('取消','closeD()')+btn('結束並揭曉','finish('+n+')','main')}</div>`);return}tab=n;filter='';render()}
+function finish(n){changeState('end',n)}
+function phaseTag(){return `<span class="tag ${openNow()?'':'warn'}">${({open:'● 投票中',idle:'尚未開放',paused:'已暫停',end:'投票已結束'})[db.state]}</span>`}
+function render(persist=true){if(persist)save();$('mode').innerHTML=teacher?btn('登出','logout()'):''
+app.innerHTML=teacher?`<nav>${['投票大廳','角色票選','角色分析','全班特質'].map((t,i)=>btn(t,'jump('+i+')',tab===i?'current':'')).join('')}<small>本輪　·　${db.v.length} 份回答</small></nav><div id="view"></div>`:'<div id="view"></div>'
+let v=$('view');if(!teacher)student(v);else if(tab===0)lobby(v);else if(tab===1)results(v);else analysisView(v)
+}
+function lobby(v){let n=db.v.length
+v.innerHTML=`<div class="between head"><h1>你最喜歡哪一位角色？</h1>${phaseTag()}</div>
+<div class="lobby pop"><section class="panel"><div class="between"><h3>全班作答進度</h3><small>本輪累計加入人數</small></div>
+<div class="num">${n} <span>/ ${total} 人已完成</span></div>
+<div class="progress"><i style="width:${total?100*n/total:0}%"></i></div>
+<div class="between"><b>已加入 ${total} 人</b><b>${n===total&&n?'已加入者皆完成 ✓':'尚有 '+(total-n)+' 人未完成'}</b></div>
+<div class="strip">${names.map((t,i)=>`<div>${pic(i,'avatar')}${t}</div>`).join('')}</div>
+<div class="row">${end()?btn('查看投票結果  →','jump(1)','main'):btn(openNow()?'Ⅱ　暫停投票':db.state==='paused'?'繼續投票':'開始投票',"changeState('"+(openNow()?'paused':'open')+"')",openNow()?'':'main')+ (n?btn('結束投票並揭曉  →','jump(1)','gold'):'')}</div></section>
+<section class="panel" style="text-align:center"><h2>學生入口</h2><p class="muted">開放後掃碼加入本輪</p><img class="qr" src="${code()}" alt="本輪學生入口">${btn('複製學生網址','copyJoin()','main')}</section></div>
+<div class="card desk between"><div class="row">${btn('↓ 匯出 CSV','csv()')+btn('重置投票','askReset(false)','danger')}</div>${btn('操作說明','help()')}</div>
+<p class="muted footer">人數依本輪加入的匿名帳號計算。換班前請先匯出 CSV，再重置投票。</p>`}
+function help(){modal('課堂操作',`<div class="hint">① 開始投票，請同學掃碼，每個瀏覽器使用一個匿名身分。<br>② 結束並揭曉，點角色看回答。<br>③ 點特質看原因，拖動可保留各詞次數。「分區歸納」可為每組命名。<br>④ 「編輯詞語」調整全班統計。<br>⑤ 換班前匯出 CSV，重置後請重新掃碼。請只開一個教師分頁。</div>`)}
+function askReset(){modal('清空本輪，準備下一班？',`<p>目前有 ${db.v.length} 份回答。將刪除所有本輪回答、文字雲及分區，無法復原。下一班請掃新碼。</p><div class="row footer">${btn('先下載 CSV','csv()')+btn('取消','closeD()')+btn('確認重置','resetRound()','danger')}</div>`)}
+function remember(){if(!teacher&&page==='write'&&$('reason'))draft={i:pick,r:$('reason').value,t:[0,1,2].map(i=>$('t'+i).value)}}
+function review(i){modal('角色回顧　·　'+(i+1)+' / 8',`<div class="review c${i}">${pic(i,'portrait')}<div><h1 style="color:var(--color)">${names[i]}</h1>${bio[i].map(s=>`<div class="quote"><small>場景 ${s.slice(0,2)}</small>${s.slice(3)}</div>`).join('')}</div></div><div class="between footer">${btn('‹ 上一位','review('+(i+7)%8+')')+btn('選擇'+names[i],'choose('+i+')','gold')+btn('下一位 ›','review('+(i+1)%8+')')}</div>`)}
+function choose(i){if(!openNow())return;closeD();if(draft?.i!==i)draft=null;pick=i;page='write';render();scrollTo(0,0)}
+function student(v){
+let m=mine()
+if(!openNow()&&!(end()&&m)){v.innerHTML=`<section class="form panel center">${phaseTag()}<h2>${end()?'謝謝參與！請看老師的投影畫面。':'請等老師開放投票。開放後會自動進入。'}</h2></section>`;return}
+if((page==='done'||end())&&m){v.innerHTML=`<section class="review panel form pop">${pic(m.i,'portrait')}<div><span class="tag">✓ 已送出</span><h1>我最喜歡${names[m.i]}</h1><div class="quote">${esc(m.r)}</div><div class="row">${m.t.map(t=>'<b class="tag">'+esc(t)+'</b>').join('')}</div><p class="footer">${end()?'投票已結束，請看老師的投影畫面。':'等老師揭曉全班的投票結果。'}</p><div class="row footer">${openNow()?btn('修改答案','editMine()'):''}</div></div></section>`;return}
+if(page==='write'){v.innerHTML=`<section class="form panel review pop"><div>${pic(pick,'portrait')}<div class="between footer"><h2>${names[pick]}</h2>${btn('角色回顧','remember();review(pick)')}</div></div><form id="voteForm"><span class="tag">2 / 2　說說你的想法</span>
+<label for="reason">他做了什麼，讓你喜歡他？</label><textarea id="reason" required maxlength="220" placeholder="請描述故事中的行為，別填真實姓名。">${esc(draft?.r||'')}</textarea>
+<label>從這件事，你覺得他具有什麼特質？</label><p class="muted">自由填寫 1～3 個詞，每格一個，最多 10 字。</p><div class="fields footer">${[0,1,2].map(i=>`<input id="t${i}" maxlength="10" ${i?'':'required'} value="${esc(draft?.t[i]||'')}" placeholder="特質${i+1} · ${i?'選填':'必填'}">`).join('')}</div>
+<div class="between footer"><button type="button" onclick="remember();page='pick';render()">‹ 重選角色</button><button class="main">確認送出 →</button></div></form></section>`
+$('voteForm').onsubmit=e=>{e.preventDefault();remember();let t=[...new Set(draft.t.map(t=>t.trim()).filter(Boolean))];if(!draft.r.trim()||!draft.t[0].trim())return toast('請填寫原因和第一個特質');if(t.some(x=>/[，、,；;\s]/.test(x)))return toast('每格請只填一個詞');if(!openNow())return;submitVote(t)};return}
+v.innerHTML=`<section class="tight pop"><div class="head"><span class="tag">1 / 2　選一位角色</span><h1>如果他們是你的同班同學，你最喜歡誰？</h1><p class="muted">點開角色卡，回顧他說過的話和做過的事，再決定投給誰。</p></div><div class="grid">${names.map((n,i)=>`<button class="choice card c${i}" onclick="review(${i})">${pic(i)}<div class="label">${n}<small>角色回顧　›</small></div></button>`).join('')}</div></section>`}
+function editMine(){draft=structuredClone(mine());pick=draft.i;page='write';render()}
+function votes(i){return db.v.filter(v=>v.i===i)}
+function selectRole(i){who=i;tab=2;filter='';render()}
+function results(v){let list=roles();if(sorted)list.sort((a,b)=>votes(b).length-votes(a).length)
+v.innerHTML=`<div class="between head"><div><h1>大家喜歡誰？</h1><p class="muted">共 ${db.v.length} 票　·　點選角色，看看同學欣賞他哪些地方。</p></div>${btn(sorted?'切換角色原順序':'依票數排序','sorted=!sorted;render()')}</div><div class="result">${list.map(i=>{let n=votes(i).length,p=n*100/(db.v.length||1);return `<button class="card score c${i}" onclick="selectRole(${i})">${pic(i,'avatar')}<div><h3>${names[i]}</h3><div class="track"><i style="width:${p}%"></i></div></div><div><strong>${n} 票</strong><br><small>${+p.toFixed(1)} %</small></div></button>`}).join('')}</div><div class="between footer">${btn('↓ 匯出 CSV','csv()')+btn('看全班欣賞的特質 →','jump(3)','main')}</div>`}
+
+const dict=new Map(Object.entries({'很幽默':'幽默','有幽默感':'幽默','幽默感':'幽默','很善良':'善良','心地善良':'善良','有正義感':'正義感','很有正義感':'正義感','有同理心':'同理心','很有同理心':'同理心','很細心':'細心','很體貼':'體貼','很勇敢':'勇敢','有勇氣':'勇敢','講信用':'守信用','信守承諾':'守信用','說到做到':'守信用','很友善':'友善','有創意':'創意'}))
+function norm(t){return Object.hasOwn(db.map,t)?db.map[t]:db.dict&&dict.has(t)?dict.get(t):t}
+function terms(v){return [...new Set(v.t.filter(t=>!db.hide.includes(t)).map(norm))]}
+function subset(){return scope==='all'?db.v:votes(+scope)}
+function counts(vs=subset()){let m=new Map;vs.forEach(v=>terms(v).forEach(t=>m.set(t,(m.get(t)||0)+1)));return [...m].sort((a,b)=>b[1]-a[1])}
+const color=['#14665b','#a04635','#395d91','#89521a','#785184','#426936']
+let words=[]
+function analysisView(v){scope=tab===3?'all':String(who);words=counts();if(!words.some(x=>x[0]===filter))filter=''
+v.innerHTML=`<div class="between head"><div><h1>${tab===3?'我們班欣賞哪些朋友特質？':'大家喜歡他的哪些地方？'}</h1><p class="muted">同一份回答中，相同特質只計一次。點選特質看原因，拖曳只改位置。</p></div>${btn('↓ 匯出 CSV','csv()')}</div>
+${tab===2?'<div class="tabs">'+names.map((n,i)=>`<button class="c${i} ${who===i?'active':''}" onclick="selectRole(${i})">${pic(i,'avatar')}${n}</button>`).join('')+'</div>':''}
+<div class="split"><div class="panel"><div class="between"><h2>${scope==='all'?'全班':names[who]}　<span class="tag">${subset().length} 人</span></h2><div class="tools">${btn(bar?'文字雲':'長條圖','bar=!bar;render()')+btn('放大','zoomCloud()')+btn('編輯詞語','editWords()')+btn('分區歸納','board()','gold')}</div></div><section id="plot"></section><div class="between"><small>${db.dict?'同義詞字典已啟用':'保留原詞 · 字典關閉'}　·　${words.length} 種特質</small>${bar?'':btn('重排文字','reflow()','chip')}</div></div><aside class="panel" id="details"></aside></div>`;details();draw()}
+function details(){let vs=subset().filter(v=>!filter||terms(v).includes(filter))
+$('details').innerHTML=`<div class="between"><h3>${filter?esc(filter)+' · '+vs.length+' 人':'同學的回答'}</h3>${filter?btn('顯示全部',"selectWord('')",'chip'):''}</div>
+${scope==='all'&&filter?'<div class="row" style="margin:12px 0">'+roles().filter(i=>vs.some(v=>v.i===i)).map(i=>`<button class="row chip" onclick="selectRole(${i})">${pic(i,'avatar mini')}${names[i]} · ${vs.filter(v=>v.i===i).length}</button>`).join('')+'</div>':''}
+<div class="answers">${vs.map(v=>`<div class="answer">${scope==='all'?'<b>'+names[v.i]+'　</b>':''}${esc(v.r)}<br>${terms(v).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')}</div>`).join('')||'<div class="empty">你還注意到他哪些值得欣賞的地方？</div>'}</div>`}
+function selectWord(t){filter=filter===t?'':t;if(large)closeD();details();draw(false);if(innerWidth<=970)$('details').scrollIntoView({behavior:'smooth'})}
+function zoomCloud(){large=true;modal((scope==='all'?'全班':names[who])+'的特質　<small>拖曳歸類，點選查看回答</small>','<div class="fullcloud" id="big"></div>',true);draw()}
+function reflow(){delete db.xy[scope];save();draw()}
+function draw(anim=true){
+let host=large&&dia.open?$('big'):$('plot');if(!host)return
+if(!words.length){host.innerHTML='<div class="empty">目前沒有可顯示的特質。</div>';return}
+if(bar){host.innerHTML='<div class="barList">'+words.map(([t,n],j)=>`<button class="bar" onclick="selectWord(words[${j}][0])"><span>${esc(t)}</span><div class="track"><i style="background:${color[j%6]};width:${n/words[0][1]*100}%"></i></div><span>${n} 人</span></button>`).join('')+'</div>';return}
+host.innerHTML='<div class="cloud"></div>';const el=host.firstChild
+const H=1000*el.clientHeight/el.clientWidth,W=1000
+if(!isFinite(H))return
+let nodes=words.map(([t,n],j)=>{let a=document.createElement('button');a.textContent=t;a.title=t+' · '+n+' 人';a.className='word'+(t===filter?' focus':'');a.style.color=color[j%6];a.setAttribute('aria-label',a.title);el.append(a);a.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();selectWord(t)}};return a})
+let boxes=[],saved=new Map(db.xy[scope]||[]),placed=[]
+const clamp=(n,l,h)=>Math.min(h,Math.max(l,n))
+function spot(b,x,y,others){
+ const tryAt=(cx,cy)=>{cx=clamp(cx,b.w/2,W-b.w/2);cy=clamp(cy,b.h/2,H-b.h/2)
+ if(!others.some(o=>o!==b&&Math.abs(o.x-cx)<(o.w+b.w)/2&&Math.abs(o.y-cy)<(o.h+b.h)/2)){b.x=cx;b.y=cy;return true}}
+ if(tryAt(x,y))return true
+ for(let r=10;r<1400;r+=10)for(let k=0;k<r*.45;k++){let a=k*14/r+r*.037;if(tryAt(x+r*Math.cos(a),y+r*Math.sin(a)))return true}
+ return false
+}
+function paint(b){let a=nodes[b.j];a.style.left=b.x/10+'%';a.style.top=b.y/H*100+'%';a.style.translate='-50% -50%'}
+for(let scale=1;scale>.08;scale*=.91){
+ placed=[];boxes=words.map(([t,n],j)=>{let size=(29+Math.sqrt((n-1)/Math.max(1,words[0][1]-1))*51)*scale;nodes[j].style.fontSize=size/10+'cqw';return {j,t}})
+ let factor=W/el.clientWidth
+ for(let b of boxes){let r=nodes[b.j].getBoundingClientRect();b.w=Math.ceil(r.width*factor)+15;b.h=Math.ceil(r.height*factor)+11}
+ for(let b of boxes){let q=saved.get(b.t)||[.5,.5];if(b.w>W||!spot(b,q[0]*W,q[1]*H,placed))break;placed.push(b)}
+ if(placed.length===words.length)break
+}
+boxes.forEach(b=>{let a=nodes[b.j];paint(b)
+ if(anim){a.classList.add('show');a.style.animationDelay=b.j*18+'ms';a.onanimationend=()=>a.classList.remove('show')}
+ a.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();a.setPointerCapture(e.pointerId);let x=e.clientX,y=e.clientY,bx=b.x,by=b.y,moved=false
+ a.onpointermove=f=>{let dx=f.clientX-x,dy=f.clientY-y;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;a.classList.add('grab');b.x=clamp(bx+dx*W/el.clientWidth,b.w/2,W-b.w/2);b.y=clamp(by+dy*H/el.clientHeight,b.h/2,H-b.h/2);paint(b)}
+ a.onpointerup=a.onpointercancel=f=>{a.onpointermove=a.onpointerup=a.onpointercancel=null;a.classList.remove('grab')
+ if(!moved){if(f.type==='pointerup')selectWord(b.t);return}
+ if(!spot(b,b.x,b.y,boxes)){b.x=bx;b.y=by}paint(b);db.xy[scope]=boxes.map(o=>[o.t,[o.x/W,o.y/H]]);save();if(large&&$('plot')){large=false;draw(false);large=true}}
+ }
+})
+}
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if($('plot'))draw(false)},140)})
+function snapshot(){let {dict,map,hide,xy,groups}=db;undo.push(structuredClone({dict,map,hide,xy,groups}));if(undo.length>40)undo.shift()}
+function editWords(){
+ const all=counts(db.v),hidden=db.hide
+ modal('編輯特質',`<div class="hint">這裡的變更會套用到所有角色與全班統計，學生原始回答會保留。只想放在一起比較，請使用「分區歸納」。</div>
+ <p class="footer"><label><input type="checkbox" ${db.dict?'checked':''} onchange="snapshot();db.dict=this.checked;updated()"> 啟用同義詞字典</label>　<small>手動命名優先</small></p><details><summary>查看字典</summary><small>${[...dict].map(([a,b])=>a+' → '+b).join('　')}</small></details>
+ <div class="editgrid">${all.map(([t,n],j)=>`<label class="check"><input type="checkbox" value="${j}"> ${esc(t)} · ${n}</label>`).join('')}</div><input maxlength="10" id="newName" placeholder="輸入新名稱，勾選一項可改名，多項可合併">
+ <div class="row footer">${btn('合併或改名','modify(1)','main')+btn('隱藏','modify(2)')+btn('拆回原詞','modify(3)')}</div>
+ ${hidden.length?'<h3 class="footer">已隱藏，點選可恢復</h3>'+hidden.map((t,j)=>btn(esc(t)+' ×','snapshot();db.hide.splice('+j+',1);updated()','chip')).join(''):''}
+ <div class="between footer">${btn('↶ 復原上一步','rollback()')+btn('還原全部統計','restore()','danger')+btn('完成','closeD()','gold')}</div>`)
+}
+function updated(){filter='';render();editWords()}
+function rollback(){if(!undo.length)return toast('目前沒有可復原的操作');Object.assign(db,undo.pop());updated()}
+function restore(){if(confirm('還原所有特質、位置和分區？原始投票將保留。')){snapshot();Object.assign(db,defaults());updated()}}
+function modify(act){
+ let all=counts(db.v),picked=[...dia.querySelectorAll('.check input:checked')].map(c=>all[+c.value][0]),target=$('newName').value.trim()
+ if(!picked.length)return toast('請先選取特質')
+ if(act===1&&!target)return toast('請輸入新名稱')
+ let raw=[...new Set(db.v.flatMap(v=>v.t))].filter(t=>picked.includes(norm(t))&&!db.hide.includes(t))
+ snapshot();let map=new Map(Object.entries(db.map))
+ for(let t of raw){if(act===2)db.hide.push(t);else map.set(t,act===1?target:t)}
+ db.map=Object.fromEntries(map);updated()
+}
+function zones(){return db.groups[scope]??={titles:['第 1 組','第 2 組','第 3 組','第 4 組'],list:[]}}
+function board(){
+ let z=zones(),m=new Map(z.list)
+ let block=i=>`<section class="zone" data-z="${i}" style="background:${['#f2f2ea','#e2f1ea','#f9eac9','#e4ebf7','#f7dfdc','#eee3f7'][i%6]}">${!i?'<b>待整理</b>':`<input aria-label="分區名稱" value="${esc(z.titles[i-1])}" maxlength="20" onchange="zones().titles[${i-1}]=this.value;save()">`}<div>${words.map(([t,n],j)=>(m.get(t)||0)===i?`<button data-w="${j}" class="${chosen===t?'sel':''}">${esc(t)} <small style="color:inherit">${n}</small></button>`:'').join('')}</div></section>`
+ modal((scope==='all'?'全班':names[who])+' · 分區歸納',`<p class="muted">拖曳詞語到同一區，或先點詞語再點分區。點區名可以修改。數字為提及人數，不會合併。</p><div id="zones">${block(0)}<div class="zones">${z.titles.map((_,i)=>block(i+1)).join('')}</div></div><div class="row">${btn('＋ 加入分區','addZone()')+btn('清空分區','clearZones()')+btn('完成','closeD()','main')}</div>`,true)
+ function move(t,to){m.set(t,to);z.list=[...m];chosen='';save();let scroll=dia.scrollTop;board();dia.scrollTop=scroll}
+ for(let a of dia.querySelectorAll('[data-w]')){
+ let t=words[+a.dataset.w][0]
+ a.onpointerdown=e=>{if(e.button!==0)return;a.setPointerCapture(e.pointerId);let g,over
+ a.onpointermove=f=>{if(!g&&Math.hypot(f.clientX-e.clientX,f.clientY-e.clientY)<5)return
+ if(!g){g=document.createElement('span');g.className='ghost';g.textContent=t;dia.append(g)}
+ g.style.left=f.clientX+'px';g.style.top=f.clientY+'px';over?.classList.remove('over');over=document.elementFromPoint(f.clientX,f.clientY)?.closest('.zone');over?.classList.add('over')
+ if(f.clientY>innerHeight-75)dia.scrollTop+=14;if(f.clientY<75)dia.scrollTop-=14}
+ a.onpointerup=a.onpointercancel=f=>{a.onpointermove=a.onpointerup=a.onpointercancel=null;g?.remove();over?.classList.remove('over');if(g&&over&&f.type==='pointerup')move(t,+over.dataset.z)}
+ }
+ a.onclick=e=>{e.stopPropagation();if(!a.isConnected)return;chosen=chosen===t?'':t;dia.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('sel',words[+b.dataset.w][0]===chosen))}
+ }
+ dia.querySelectorAll('.zone').forEach(a=>a.onclick=e=>{if(e.target.tagName!=='INPUT'&&chosen)move(chosen,+a.dataset.z)})
+}
+function addZone(){let z=zones();z.titles.push('第 '+(z.titles.length+1)+' 組');save();board();dia.scrollTop=dia.scrollHeight}
+function clearZones(){if(confirm('要清空目前的分區與名稱嗎？')){delete db.groups[scope];chosen='';save();board()}}
+function csv(){
+ let groups=new Map(db.groups.all?.list||[])
+ let data=[['編號','類別','角色','喜歡的原因','原始特質 1','原始特質 2','原始特質 3','整理後特質','全班分區']]
+ db.v.forEach((v,j)=>data.push([j+1,'匿名',names[v.i],v.r,...[0,1,2].map(k=>v.t[k]||''),terms(v).join('、'),terms(v).map(t=>db.groups.all?.titles[groups.get(t)-1]||'未分區').join('、')]))
+ data.push([],['角色','票數'],...roles().map(i=>[names[i],votes(i).length]),[],['範圍','特質','提及人數'])
+ for(let i of [-1,...roles()])for(let [t,n] of counts(i<0?db.v:votes(i)))data.push([names[i]||'全班',t,n])
+ let str=data.map(r=>r.map(x=>{x=String(x);if(/^\s*[=+@-]/.test(x))x="'"+x;return '"'+x.replaceAll('"','""')+'"'}).join(',')).join('\r\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+str],{type:'text/csv;charset=utf-8'}));a.download='友誼投票_'+db.round+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+init().catch(fatal)
+</script></body></html>
